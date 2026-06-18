@@ -1,0 +1,86 @@
+plugins {
+    id("io.micronaut.minimal.application") version "5.0.0"
+    id("com.gradleup.shadow") version "9.4.1"
+}
+version = "0.1"
+group = "example.micronaut"
+repositories {
+    mavenCentral()
+}
+
+configurations.configureEach {
+    exclude(group: "com.azure", module: "azure-core-http-netty")
+}
+
+dependencies {
+    // Testing
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    // Validation
+    annotationProcessor("io.micronaut:micronaut-http-validation")
+
+    // Logging
+    runtimeOnly("ch.qos.logback:logback-classic")
+
+    // Views
+    implementation("io.micronaut.views:micronaut-views-thymeleaf")
+
+    // Oracle Wallet/SSL jars for TCPS
+    implementation("com.oracle.database.security:oraclepki:23.8.0.25.04")
+
+    // Azure token provider for JDBC
+    implementation("com.oracle.database.jdbc:ojdbc-provider-azure:1.1.0")
+    implementation("com.azure:azure-core-http-jdk-httpclient")
+
+    // OJDBC Provider Common
+    implementation("com.oracle.database.jdbc:ojdbc-provider-common:1.1.0")
+
+    // HTTP Client
+    implementation("io.micronaut:micronaut-http-client")
+
+    // Serialization
+    annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
+    implementation("io.micronaut.serde:micronaut-serde-jackson")
+
+    // Micronaut Data JDBC
+    annotationProcessor("io.micronaut.data:micronaut-data-processor")
+    implementation("io.micronaut.data:micronaut-data-jdbc")
+
+    // Connection Pool
+    implementation("io.micronaut.sql:micronaut-jdbc-hikari")
+
+    // Oracle Driver
+    implementation("com.oracle.database.jdbc:ojdbc11")
+
+    testAnnotationProcessor("io.micronaut:micronaut-inject-java")
+
+    // Security
+    implementation(platform("io.micronaut.security:micronaut-security-bom:5.1.0"))
+    implementation("io.micronaut.security:micronaut-security-ojdbc-extensions")
+    annotationProcessor("io.micronaut.security:micronaut-security-processor")
+    implementation("io.micronaut.security:micronaut-security-annotations")
+    implementation("io.micronaut.security:micronaut-security-jwt")
+    implementation("io.micronaut.security:micronaut-security-oauth2")
+
+    implementation("org.testcontainers:testcontainers-oracle-free")
+}
+
+application {
+    mainClass = "example.micronaut.Application"
+}
+java {
+    sourceCompatibility = JavaVersion.toVersion("25")
+    targetCompatibility = JavaVersion.toVersion("25")
+}
+micronaut {
+    runtime("netty")
+    testRuntime("junit5")
+    processing {
+        incremental(true)
+        annotations("example.micronaut.*", "io.micronaut.security.ojdbc.extensions.*")
+    }
+}
+// https://docs.gradle.org/current/userguide/upgrading_major_version_9.html#test_task_fails_when_no_tests_are_discovered
+tasks.withType(AbstractTestTask).configureEach {
+    failOnNoDiscoveredTests = false
+}

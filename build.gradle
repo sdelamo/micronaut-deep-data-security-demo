@@ -31,7 +31,7 @@ dependencies {
     // Azure token provider for JDBC
     implementation("com.oracle.database.jdbc:ojdbc-provider-azure:1.1.0")
     implementation("com.azure:azure-core-http-jdk-httpclient")
-    
+
     // HTTP Client
     implementation("io.micronaut:micronaut-http-client")
 

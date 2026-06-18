@@ -2,7 +2,7 @@ This projects is a Micronaut Demo of the [Configure Oracle Deep Data Security  S
 
 ## Setup
 
-Rename `.env.example` to `.env.`. For example: 
+Rename `.env.example` to `.env`. For example: 
 
 `mv .env.example .env`
 

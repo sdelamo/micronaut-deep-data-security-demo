@@ -32,7 +32,7 @@ Generate the [Wallets and Certificates](https://docs.oracle.com/en/database/orac
 1. Connect to the container:
 
 ```
-docker exec -it spring-deep-data-security bash
+docker exec -it micronaut-deep-data-security bash
 ```
 
 2. Create a directory for the server wallet.
@@ -75,7 +75,7 @@ ORACLE_WALLET_TRUSTSTORE='/Users/sdelamo/oracle-wallets/server/cwallet.sso'
 Connect to the container:
 
 ```
-docker exec -it spring-deep-data-security bash
+docker exec -it micronaut-deep-data-security bash
 ```
 
 1. Configure the database listener.

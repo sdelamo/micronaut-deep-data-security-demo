@@ -26,7 +26,7 @@ dependencies {
     implementation("io.micronaut.views:micronaut-views-thymeleaf")
 
     // Oracle Wallet/SSL jars for TCPS
-    implementation("com.oracle.database.security:oraclepki:23.8.0.25.04")
+    implementation("com.oracle.database.security:oraclepki:23.26.3.0.0")
 
     // Azure token provider for JDBC
     implementation("com.oracle.database.jdbc:ojdbc-provider-azure:1.1.0")

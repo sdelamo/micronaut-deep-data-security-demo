@@ -52,7 +52,6 @@ dependencies {
     testAnnotationProcessor("io.micronaut:micronaut-inject-java")
 
     // Security
-    implementation(platform("io.micronaut.security:micronaut-security-bom"))
     implementation("io.micronaut.security:micronaut-security-ojdbc-extensions")
     annotationProcessor("io.micronaut.security:micronaut-security-processor")
     implementation("io.micronaut.security:micronaut-security-annotations")

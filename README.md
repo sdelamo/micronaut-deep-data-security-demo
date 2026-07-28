@@ -148,13 +148,9 @@ Then, check the output with `lsnrctl status`.
 [Configure Data Access Control](https://docs.oracle.com/en/database/oracle/oracle-database/26/ddscg/configure-data-access-control-sb.html) as described here. 
 
 ### Setup Micronaut Application
- 
-#### Micronaut Security BOM
-This demo uses Micronaut 5.0.2, but it bumps Micronaut Security BOM to 5.1.0. See in `build.gradle.kts` 
 
-```groovy
-implementation(platform("io.micronaut.security:micronaut-security-bom:5.1.0"))
-```
+This demo requires at least Micronaut 5.1.0 
+
 #### Micronaut Security OJDBC Extensions
 
 The Micronaut Application has a dependency to [Micronaut Security OJDBC Extensions](https://micronaut-projects.github.io/micronaut-security/5.1.0/guide/#ojdbcExtensionsInstallation).
